@@ -20,10 +20,17 @@ public class IDGenerator {
     private AtomicInteger rideIdCounter;
 
 
+    /**
+     * counter obj for rider id
+     */
+    private AtomicInteger riderIdCounter;
+
+
     // Private constructor
     private IDGenerator() {
         driverIdCounter = new AtomicInteger(0);
         rideIdCounter = new AtomicInteger(0);
+        riderIdCounter = new AtomicInteger(0);
 
     }
 
@@ -33,7 +40,7 @@ public class IDGenerator {
         if (instance != null) {
             return instance;
         }
-        synchronized (instance) {
+        synchronized (IDGenerator.class) {
             instance = new IDGenerator();
             return instance;
         }
@@ -59,5 +66,12 @@ public class IDGenerator {
         return rideIdCounter.incrementAndGet(); // thread-safe increment
     }
 
-
+    /**
+     * Generate rider id
+     *
+     * @return
+     */
+    public int generateRiderId() {
+        return riderIdCounter.incrementAndGet();
+    }
 }
